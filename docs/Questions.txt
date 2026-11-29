@@ -1,0 +1,10 @@
+Que1. What is the difference between @Controller and @Restcontroller Annotation?
+
+Que2. What is DTO?
+
+@Que3. Why every time we are doing dependency injection. Make every bean refrence as final?
+
+Que4. What is ResponseEntity?
+
+@Que5. What is Nested Builder interface?
+

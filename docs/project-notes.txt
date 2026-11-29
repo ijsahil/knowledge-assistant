@@ -1,0 +1,59 @@
+Q1. What is the difference between @Controller and @Restcontroller Annotation?
+Ans.Primary Use	
+			
+	 	                        @Controller                                            	@RestController
+					Traditional MVC (HTML views)				REST APIs (JSON/XML data)
+  		Response Type		View names						Response body (serialized data)
+ 		@ResponseBody		Required per method					Implicit for all methods
+ 		Spring Version		2.5+							4.0+
+
+Q2. What is DTO?
+
+Ans. DTO (Data Transfer Object) is a simple object used to carry data between parts of an application, usually between your API and the client.
+
+Your understanding is mostly right. A DTO is typically a plain Java object, but its purpose is what makes it a DTO. Not every plain Java object is one.
+
+Why use it?
+Hide sensitive data, such as passwords
+Send only what's needed
+Keep the API separate from the database, so a table change doesn't break clients
+Validate input with annotations like @NotBlank
+Example
+java
+// Entity: maps to the database table
+@Entity
+public class User {
+    @Id
+    private Long id;
+    private String name;
+    private String password;
+    // getters and setters
+}
+
+// DTO: what the client sees (no password)
+public record UserDto(Long id, String name) {}
+java
+@GetMapping("/users/{id}")
+public UserDto getUser(@PathVariable Long id) {
+    User user = userRepository.findById(id).orElseThrow();
+    return new UserDto(user.getId(), user.getName());
+}
+Flow
+
+Database ↔ Entity ↔ Service ↔ DTO ↔ Client
+
+A record (Java 16+) is a neat way to write DTOs, but a normal class with getters and setters works too.
+
+In one line: an Entity is for the database, and a DTO is for transferring data.
+
+@Que3. Why every time we are doing dependency injection. Make every bean refrence as final?
+
+Immutability and Thread Safety: Declaring fields as final ensures the dependency reference is set exactly once during construction and cannot be reassigned later. This prevents accidental modification or swapping of collaborators at runtime, which is critical since Spring beans are singletons by default and mutable fields on shared instances can lead to race conditions.
+
+@Que4. What is ResponseEntity?
+
+@Que5. What is Nested Builder interface?
+
+
+
+

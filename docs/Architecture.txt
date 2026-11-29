@@ -1,0 +1,11 @@
+							--------------------------------------- Architecture------------------------------------------
+
+1. Document Injection : Uploading a document 
+2. Chunking : Dividing the document into smaller pieces
+3. Embedding : Converting smaller chunks into numerical representation
+4. Retrieval : Find Relevant chunks when user ask a question
+5. Generation : Send Relevant infromation to LLM to generate the response/answer.
+
+   { Combining these 5 steps formed Retrieval-Augumented-Generation } RAG
+
+
