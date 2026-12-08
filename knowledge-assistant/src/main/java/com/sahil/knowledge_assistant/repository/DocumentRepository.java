@@ -1,4 +1,4 @@
-package com.sahil.knowledge_assistant.respository;
+package com.sahil.knowledge_assistant.repository;
 
 import com.sahil.knowledge_assistant.entity.Document;
 import org.springframework.data.jpa.repository.JpaRepository;

@@ -294,3 +294,17 @@ spring.datasource.url=jdbc:postgresql://localhost:5432/mydb
 spring.datasource.username=myuser
 spring.datasource.password=mypassword
 
+
+
+ 						---------------------------------------------------------------------------------------------------------------------------
+ 						
+ 						
+Que 14: Query to login into psql database ?
+
+psql -U sahil -d knowledge_assistant; 
+
+Que 15: Query to create show all tables present in the database?
+
+\dt
+
+

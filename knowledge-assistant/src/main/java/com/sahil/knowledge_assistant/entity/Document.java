@@ -2,7 +2,7 @@ package com.sahil.knowledge_assistant.entity;
 
 
 import jakarta.persistence.*;
-import java.sql.Timestamp;
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "documents")
@@ -19,7 +19,7 @@ public class Document {
     private Long fileSize;
 
     @Column(name = "uploaded_at", nullable = false)
-    private Timestamp uploadedAt;
+    private LocalDateTime uploadedAt;
 
     @Column(name = "status", nullable = false, length = 30)
     private String status;
@@ -34,8 +34,8 @@ public class Document {
     public Long getFileSize() { return fileSize; }
     public void setFileSize(Long fileSize) { this.fileSize = fileSize; }
 
-    public Timestamp getUploadedAt() { return uploadedAt; }
-    public void setUploadedAt(Timestamp uploadedAt) { this.uploadedAt = uploadedAt; }
+    public LocalDateTime getUploadedAt() { return uploadedAt; }
+    public void setUploadedAt(LocalDateTime uploadedAt) { this.uploadedAt = uploadedAt; }
 
     public String getStatus() { return status; }
     public void setStatus(String status) { this.status = status; }

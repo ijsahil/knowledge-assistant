@@ -28,4 +28,10 @@ Que12: What is Spring DATA JPA ?
 Que13: What is this spring.jpa.show-sql=true?
 
 
+Que 14: Query to login into psql database ?
 
+Que 15: Query to create show all tables present in the database?
+
+Que 16: Why i am not able to drop table in psql?
+
+Que 17: Why not table is created despite i am using spring.jpa.hibernate.ddl-auto=update ?
