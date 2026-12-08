@@ -8,4 +8,78 @@
 
    { Combining these 5 steps formed Retrieval-Augumented-Generation } RAG
 
+------------------------------
 
+Step 2 — Database integration
+1. What information do we need to store?
+Imagine a user uploads a file called SpringBootGuide.pdf.
+
+We need to remember information about that document:
+Field	Example
+id		1
+fileName	SpringBootGuide.pdf
+contentType	application/pdf
+fileSize	2048000
+uploadedAt	2026-12-01
+status	UPLOADED
+
+We'll create a Document entity to represent this information.
+
+Important architectural decision: Initially, we'll store the actual PDF files on the local filesystem and their metadata in PostgreSQL. We don't need to store entire PDFs inside database columns.
+2. Configure PostgreSQL
+First, create a database:
+CREATE DATABASE knowledge_assistant;
+
+
+Then configure application.properties:
+spring.datasource.url=jdbc:postgresql://localhost:5432/knowledge_assistant
+spring.datasource.username=your_username
+spring.datasource.password=your_password
+
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+
+
+Use your actual PostgreSQL credentials.
+
+For now, ddl-auto=update is convenient for development. Later, we'll introduce Flyway for database migrations.
+3. Create the Document entity
+Our package structure will evolve:
+com.sahil.knowledgeassistant/
+│
+├── controller/
+│   └── HealthController.java
+│
+├── service/
+│   └── HealthService.java
+│
+├── dto/
+│   └── response/
+│       └── HealthResponse.java
+│
+├── entity/
+│   └── Document.java
+│
+├── repository/
+│   └── DocumentRepository.java
+│
+└── KnowledgeAssistantApplication.java
+
+
+---------
+Database name: knowledge_assistant
+Table name: documents
+username : sahil
+password : knowledge,assistant 
+
+
+TABLE SCHEMA: 
+TABLE NAME: Documents
+Architecture :
+documents
+Column		Data type	Constraint
+id		BIGINT		Primary Key, Auto Increment
+file_name	VARCHAR(255)	NOT NULL
+file_size	BIGINT		NOT NULL
+uploaded_at	TIMESTAMP	NOT NULL
+status		VARCHAR(30)	NOT NULL

@@ -12,6 +12,20 @@ Ques6. What is postgresql?
 
 Que7. How i can i start springboot application using mvnw and what is mvnw?
 
+Que8: How to integrate a db in spring boot application?
+
+Que9: How to configure postgresql?
+
+Que10: What is spring.jpa.hibernate.ddl-auto=update?
+
+Que11: My table name is documents what should i name my entity class?
+
+Que12: What is the use of 
+    @Column(name = "status", nullable = false, length = 30)?
+    
+Que12: What is Spring DATA JPA ?
+
+Que13: What is this spring.jpa.show-sql=true?
 
 
 

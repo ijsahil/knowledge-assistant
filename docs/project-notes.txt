@@ -54,6 +54,243 @@ Immutability and Thread Safety: Declaring fields as final ensures the dependency
 
 @Que5. What is Nested Builder interface?
 
+		-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Que6: How to integrate PostgreSQL in spring boot application?
+
+PostgreSQL Integration with Spring Boot: A Comprehensive Guide
+
+Spring Boot simplifies the development of Java-based applications by providing a framework with pre-configured tools. PostgreSQL, a powerful open-source relational database, is commonly used as the database for Spring Boot applications. This guide explains how to integrate PostgreSQL with Spring Boot, including configuration, examples, and advanced usage for database interaction.
 
 
+Steps to Configure PostgreSQL with Spring Boot
+
+1. Add PostgreSQL Dependency
+
+To use PostgreSQL, include the dependency in your pom.xml (Maven) or build.gradle (Gradle) file.
+
+For Maven:
+
+<dependency>
+    <groupId>org.postgresql</groupId>
+    <artifactId>postgresql</artifactId>
+    <version>42.5.0</version>
+</dependency>
+
+For Gradle:
+
+implementation 'org.postgresql:postgresql:42.5.0'
+
+2. Configure application.properties
+
+Spring Boot uses application.properties or application.yml to manage database configurations.
+
+Example (application.properties):
+
+# PostgreSQL database configuration
+spring.datasource.url=jdbc:postgresql://localhost:5432/mydb
+spring.datasource.username=postgres
+spring.datasource.password=yourpassword
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
+spring.jpa.hibernate.ddl-auto=update
+Explanation:
+
+spring.datasource.url: Specifies the database URL.
+spring.datasource.username and spring.datasource.password: Database credentials.
+spring.jpa.properties.hibernate.dialect: Hibernate's PostgreSQL dialect for SQL generation.
+spring.jpa.hibernate.ddl-auto: Specifies schema generation strategy (update, create, etc.).
+
+3. Create an Entity Class
+
+Map your database tables to Java objects using the JPA @Entity annotation.
+
+Example:
+
+Code:
+
+package com.example.demo.entity;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+
+@Entity
+public class Employee {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    private String name;
+    private String role;
+
+    // Getters and Setters
+}
+Explanation
+
+@Entity: Marks the class as a database entity.
+@Id: Specifies the primary key.
+@GeneratedValue: Auto-generates the primary key value.
+
+4. Create a Repository
+
+Use Spring Data JPA to interact with the database without writing SQL queries.
+
+Example:
+
+Code:
+
+package com.example.demo.repository;
+
+import com.example.demo.entity.Employee;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface EmployeeRepository extends JpaRepository<Employee, Long> {
+}
+Explanation:
+
+Extending JpaRepository provides CRUD operations for the Employee entity.
+
+5. Write a Controller
+
+Create REST endpoints to perform database operations.
+
+Example:
+
+Code:
+
+package com.example.demo.controller;
+
+import com.example.demo.entity.Employee;
+import com.example.demo.repository.EmployeeRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/employees")
+public class EmployeeController {
+    @Autowired
+    private EmployeeRepository repository;
+
+    @PostMapping
+    public Employee createEmployee(@RequestBody Employee employee) {
+        return repository.save(employee);
+    }
+
+    @GetMapping
+    public List<Employee> getAllEmployees() {
+        return repository.findAll();
+    }
+}
+Explanation:
+
+@RestController: Defines the class as a REST controller.
+@PostMapping and @GetMapping: Map HTTP methods to methods for creating and retrieving employees.
+
+Example Run
+
+1. Start PostgreSQL: Ensure your PostgreSQL server is running, and a database (mydb) is created.
+
+2. Run Spring Boot Application: Start the Spring Boot application. The Employee table will be created automatically if spring.jpa.hibernate.ddl-auto=update is set.
+
+3. Test the Endpoints:
+
+Use tools like Postman or cURL to interact with the API.
+POST request to create an employee:
+Code:
+
+POST /api/employees
+{
+  "name": "Jana Isabel",
+  "role": "Developer"
+}
+GET request to fetch all employees:
+Code:
+
+GET /api/employees
+
+
+
+		----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+		
+		
+Que7: How to configure postgresql in linux machine?
+
+Step 1: Check that PostgreSQL is running
+bash
+sudo systemctl status postgresql
+
+If it isn't active, start it and make it start on boot:
+
+bash
+sudo systemctl start postgresql
+sudo systemctl enable postgresql
+Step 2: Open the PostgreSQL shell
+
+PostgreSQL creates a default Linux user called postgres. Switch to it and open psql:
+
+bash
+sudo -u postgres psql
+
+Your prompt changes to postgres=#. Everything below is typed here.
+
+Step 3: Create a user with a password
+sql
+CREATE USER myuser WITH PASSWORD 'mypassword';
+
+Use your own name and password. The ; at the end is required.
+
+Step 4: Create a database owned by that user
+sql
+CREATE DATABASE mydb OWNER myuser;
+Step 5: Give the user full access to the database
+sql
+GRANT ALL PRIVILEGES ON DATABASE mydb TO myuser;
+
+Since myuser already owns the database, this is mostly a safety step. On PostgreSQL 15 and later, also run this after connecting to mydb (Step 6), or the user may be unable to create tables in the public schema:
+
+sql
+GRANT ALL ON SCHEMA public TO myuser;
+Step 6: Exit, then log in as your new user
+sql
+\q
+bash
+psql -h localhost -U myuser -d mydb
+
+It asks for the password you set. If this works, your user, password and database are all correct.
+
+Step 7: Create a table
+sql
+CREATE TABLE students (
+    id    SERIAL PRIMARY KEY,
+    name  VARCHAR(100) NOT NULL,
+    email VARCHAR(150) UNIQUE,
+    age   INT
+);
+
+INSERT INTO students (name, email, age)
+VALUES ('Rahul', 'rahul@example.com', 21);
+
+SELECT * FROM students;
+Useful psql commands
+Command	What it does
+\l	List databases
+\c mydb	Connect to a database
+\dt	List tables
+\d students	Show a table's structure
+\du	List users
+\q	Quit
+Common problem
+
+If you get Peer authentication failed, use -h localhost as in Step 6. This forces password login instead of matching your Linux username.
+
+For Spring Boot later
+
+Your application.properties will use these same details:
+
+properties
+spring.datasource.url=jdbc:postgresql://localhost:5432/mydb
+spring.datasource.username=myuser
+spring.datasource.password=mypassword
 
