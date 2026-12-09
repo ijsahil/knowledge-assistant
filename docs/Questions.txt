@@ -35,3 +35,36 @@ Que 15: Query to create show all tables present in the database?
 Que 16: Why i am not able to drop table in psql?
 
 Que 17: Why not table is created despite i am using spring.jpa.hibernate.ddl-auto=update ?
+
+Que 18: While implementing code in Repository class   
+ Where to call finaAll? 
+ List<Document> documents = findAll();
+ 
+Que 19: Is it necessary to make declare method in interface as public?
+
+Que 20: What annotation we need to use with repository?
+
+Que 21: If i am using 2 service class one is service implmentation another is interface do i need to put annotation on both of them?
+
+Que 22: Is it necessary to use autowired with constructor injection?
+
+Que 23: How to place url inside http method?
+
+Que 24: @RestController("/api/v1")
+public class DocumentController {
+
+
+    @GetMapping("/documents")
+    public ResponseEntity<Document> findAllDocuments(){
+        
+        //TODO:NEED TO IMPLEMENT BUSSINESS LOGIC HERE
+        
+        return null;
+    } 
+
+
+} 
+
+Is the implementation here is correct
+
+Give me short answer yes or no

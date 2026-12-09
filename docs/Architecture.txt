@@ -83,3 +83,35 @@ file_name	VARCHAR(255)	NOT NULL
 file_size	BIGINT		NOT NULL
 uploaded_at	TIMESTAMP	NOT NULL
 status		VARCHAR(30)	NOT NULL
+
+
+Next step: Build our first Document API
+Now that the entity and repository are ready, we'll introduce:
+1. DocumentService
+2. DocumentController
+3. DocumentResponse DTO
+Our first API will be:
+GET /api/v1/documents
+
+
+It should retrieve all documents from PostgreSQL.
+
+GET /api/v1/documents
+
+       ^      
+       |
+
+DocumentController
+      
+      ^
+      |
+      
+DocumentService
+
+     ^
+     |
+DocumentRepository
+	
+     ^
+     |
+PostgreSQL
