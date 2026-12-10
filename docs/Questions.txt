@@ -68,3 +68,18 @@ public class DocumentController {
 Is the implementation here is correct
 
 Give me short answer yes or no
+
+Que 25: Whenever we have interface and its implementation of service bean, while declaring which type we have to use? Implementation of its interface or its service?
+
+Que 26: HOw i can see the implementation of the method on intellijeidea ide?
+
+Que 27: How i can see one step back on intellij idea?
+
+Que28: Query to show all tables in a schema?
+
+Que 29: What is this POST
+/api/v1/documents/upload
+
+Request: multipart/form-data
+Key	Type
+file	File (PDF)

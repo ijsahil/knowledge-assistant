@@ -5,5 +5,5 @@ import com.sahil.knowledge_assistant.entity.Document;
 import java.util.List;
 
 public interface DocumentService {
-    List<Document> finaAll();
+    List<Document> findAll();
 }

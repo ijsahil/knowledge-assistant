@@ -115,3 +115,30 @@ DocumentRepository
      ^
      |
 PostgreSQL
+
+
+
+
+---------------------------------------------------------------------------------------------------------
+
+Next milestone: Document Upload API
+Now we'll implement:
+POST /api/v1/documents/upload
+
+
+Expected workflow:
+User uploads PDF
+
+DocumentController
+
+DocumentService
+Save PDF + document metadata
+
+PostgreSQL + Local File Storage
+
+What we'll implement
+1. Accept a PDF using MultipartFile.
+2. Validate the uploaded file.
+3. Store the actual file on disk.
+4. Save its metadata in PostgreSQL.
+5. Return a DocumentResponse DTO.

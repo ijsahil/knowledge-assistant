@@ -17,7 +17,7 @@ public class DocumentServiceImpl implements DocumentService {
 
 
     @Override
-    public List<Document> finaAll() {
+    public List<Document> findAll() {
         return documentRepository.findAll();
     }
 }
