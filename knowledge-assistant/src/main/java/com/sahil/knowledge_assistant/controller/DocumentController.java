@@ -11,7 +11,6 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
-import java.util.Random;
 
 @RestController
 @RequestMapping("/api/v1")
@@ -34,10 +33,8 @@ public class DocumentController {
     @PostMapping("/documents/upload")
     public ResponseEntity<DocumentResponse> uploadDocument(@RequestParam("document") MultipartFile document){
             try {
-                boolean isFileSaved = fileStorageService.savaDocument(document);
-                if(isFileSaved){
+                String isFileSaved = fileStorageService.saveDocument(document);
                     return ResponseEntity.status(HttpStatus.CREATED).body(documentService.uploadDocument(document));
-                }
             }catch (Exception e){
                 System.out.println("Exception while saving document");
             }
