@@ -119,7 +119,7 @@ PostgreSQL
 
 
 
----------------------------------------------------------------------------------------------------------
+                                             -----------------------------------------------------Implementation flow ----------------------------------------------------
 
 Next milestone: Document Upload API
 Now we'll implement:
@@ -142,3 +142,121 @@ What we'll implement
 3. Store the actual file on disk.
 4. Save its metadata in PostgreSQL.
 5. Return a DocumentResponse DTO.
+
+
+					-------------------------------------------------------------------------------------------------------------------
+					
+					
+
+But first, one small design decision:
+
+Where should we store uploaded PDF files during development?
+
+My recommendation is a dedicated uploads/ directory outside src/main/resources, so uploaded files aren't mixed with application source code.
+
+We'll implement this properly, including error handling and cleanup if database insertion fails.
+
+Our first objective is to accept a PDF, save it locally, and store its metadata in PostgreSQL.
+
+Step 3 — Document Upload API
+1. Define the expected API
+POST
+/api/v1/documents/upload
+Request: multipart/form-data
+Key	Type
+file	File (PDF)
+
+Expected response:
+{
+  "id": 6,
+  "fileName": "SpringBootGuide.pdf",
+  "fileSize": 2048000,
+  "status": "UPLOADED"
+}
+
+2. Update project structure
+We'll introduce two new packages:
+com.sahil.knowledge_assistant/
+│
+├── controller/
+│   └── DocumentController.java
+│
+├── service/
+│   ├── DocumentService.java
+│   └── DocumentServiceImpl.java
+│
+├── repository/
+│   └── DocumentRepository.java
+│
+├── entity/
+│   └── Document.java
+│
+├── dto/
+│   └── response/
+│       ├── HealthResponse.java
+│       └── DocumentResponse.java
+│
+└── storage/
+    └── FileStorageService.java
+    
+    
+We'll keep physical file storage separate from document business logic.
+3. Configure file storage
+Add this to application.properties:
+
+app.storage.location=uploads
+spring.servlet.multipart.max-file-size=10MB
+spring.servlet.multipart.max-request-size=10MB
+
+Our uploaded files will be stored in the project's uploads/ directory, outside src/main/resources.
+
+4. Understand the responsibilities
+Before coding, understand these components:
+
+Component	                                       Responsibility
+DocumentController	                               Accept uploaded file
+DocumentService	                                       Handle upload business logic 
+FileStorageService	                               Save physical file
+DocumentRepository	                               Save metadata
+DocumentResponse	                              Return API response
+
+One important design decision: if database insertion fails after the file is saved, we should delete the saved file to avoid orphaned files.
+
+4. Correct architecture
+
+
+											DocumentController
+									           Receives multipart request
+
+										      DocumentServiceImpl
+										    Coordinates upload workflow
+									
+                                                                                      
+
+                                                              FileStorageService                           DocumentRepository
+							     Saves physical file                             Saves metadata
+							      Local filesystem 				       PostgreSQL
+
+						                                           
+										     
+                                                                                      
+                                                                                                 
+															    
+
+                                                                 
+                                                                                                                                 
+
+
+5. Your next assignment
+I want you to implement the workflow yourself in DocumentServiceImpl.
+
+The sequence should be:
+1. Receive MultipartFile.
+2. Get the original filename and file size.
+3. Call fileStorageService.saveDocument(file).
+4. Receive the generated unique filename.
+5. Create the Document entity.
+6. Save it using documentRepository.save().
+7. Return DocumentResponse.
+
+

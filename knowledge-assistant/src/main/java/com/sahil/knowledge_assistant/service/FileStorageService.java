@@ -1,0 +1,54 @@
+
+package com.sahil.knowledge_assistant.service;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
+
+import java.io.IOException;
+import java.nio.file.*;
+import java.util.UUID;
+
+@Service
+public class FileStorageService {
+
+    @Value("${app.storage.location:uploads}")
+    private String uploadDirectory;
+
+    public String saveDocument(MultipartFile file) {
+
+        if (file == null || file.isEmpty()) {
+            throw new IllegalArgumentException("File is empty");
+        }
+
+        try {
+            Path uploadPath = Paths.get(uploadDirectory)
+                    .toAbsolutePath()
+                    .normalize();
+
+            Files.createDirectories(uploadPath);
+
+            String originalName = file.getOriginalFilename();
+
+            String extension = originalName != null
+                    && originalName.toLowerCase().endsWith(".pdf")
+                    ? ".pdf" : "";
+
+            String uniqueFileName = UUID.randomUUID() + extension;
+
+            Path targetPath = uploadPath.resolve(uniqueFileName)
+                    .normalize();
+
+            if (!targetPath.startsWith(uploadPath)) {
+                throw new SecurityException("Invalid file path");
+            }
+
+            file.transferTo(targetPath);
+
+            return uniqueFileName;
+
+        } catch (IOException e) {
+            throw new RuntimeException("Could not save document", e);
+        }
+    }
+}

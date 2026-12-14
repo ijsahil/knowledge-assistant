@@ -83,3 +83,49 @@ Que 29: What is this POST
 Request: multipart/form-data
 Key	Type
 file	File (PDF)
+
+
+Que 30: Is the data types of variables in DTO (data transfer object) file for api response will be same as that of data type declared in entity file?
+QUe 31: What is the need of non parameterized constructor?
+
+Que32: What will happend if there is no non parametrized constructor. I know one thing as the compiler will provide one automatically but what what issues it will create? 
+Que33: I am building a simple api which pdf uplaod api. I am using http method post, I know content type will me multipart/form data. My question is i need to understand how i can use it first i need to use it on using postkman? This is my first time building this REST Api using spring boot so i am consfused?
+
+Que34: The MultipartFile interface encapsulates the uploaded file and provides methods to access its contents and metadata easily? Can u explain the line in more simple terms?
+Que35: What is request param annotation? Is that the parameter coming from request?
+que36:Every http response contains status and its body?
+Is this correct?
+Que37: Follow up question of point 36. when there is bad response so we need to elaborate the error correct?
+Que38: How i can use spring data jpa when i need to save data into the database?
+Que39: How to get id of current save data . When the id filed is auto generated?
+Que40:How to get id of current save data . When the id filed is auto generated?
+QUe41: WHat is HttpStatus.CREATED?
+Que42: What is the use of app.storage.location=uploads?
+Que43: Explain me  
+ String filePath = UPLOAD_DIR + file.getOriginalFilename();
+            file.transferTo(new File(filePath));
+in spring boot and file is of type MultiPart ?
+QUe44: I am receiving an actual pdf in by a rest http method i want to save it. how i can save it in spring boot?
+Que45: What is file data type in java?
+Que46:how do u write in the created file : follow up of a previous question?
+
+Que47:Can u simplify Issue 1: Incorrect directory creation
+You wrote:
+File dir = new File(String.valueOf(file));
+if (!dir.exists()) dir.mkdirs();
+Here, file is a MultipartFile, not a directory.
+You should create the actual upload directory, not a directory based on the uploaded file object.
+
+Que48:What is this   @Value("${app.storage.location:uploads}")
+    private String uploadDirectory;
+    
+Que49: When to use throw new exception object? And after throwing it do i need it to configure it any where else to make it work?
+
+
+
+
+
+
+ 
+
+
