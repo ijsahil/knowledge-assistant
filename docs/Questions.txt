@@ -121,7 +121,21 @@ Que48:What is this   @Value("${app.storage.location:uploads}")
     
 Que49: When to use throw new exception object? And after throwing it do i need it to configure it any where else to make it work?
 
+Que50: What is happening here in this code Path uploadPath = Paths.get()
+                    .toAbsolutePath()
+                    .normalize();
+Que51: What is a absolute path?
+Que52: What is the use of Files.createDirectories(uploadPath); ?
+Que53: What is the use of transferTo method?
+Que54: What is the use of path interface?
+Que55: What is the use of this command ./some script?
+Que56: 
+            Path uploadPath = Path.get("uploads/")               :: /uploads
+            Path absolutePath =  uploadPath.toAbsolutePath()     :: c:/home/usr/../../uploads
+            Path normalizePath = absolutePath.normalize()        ::  what was this line work         ??
 
+                    
+                    
 
 
 

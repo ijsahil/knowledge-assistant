@@ -25,6 +25,14 @@ public class FileStorageService {
             Path uploadPath = Paths.get(uploadDirectory)
                     .toAbsolutePath()
                     .normalize();
+            /*
+            Path uploadPath = Path.get("uploads/")               :: /uploads
+            Path absolutePath =  uploadPath.toAbsolutePath()     :: c:/home/usr/../../uploads
+            Path normalizePath = absolutePath.normalize()        ::  what was this line work
+
+
+             */
+
 
             Files.createDirectories(uploadPath);
 

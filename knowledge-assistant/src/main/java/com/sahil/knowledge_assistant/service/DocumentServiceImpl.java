@@ -26,19 +26,27 @@ public class DocumentServiceImpl implements DocumentService {
 
     @Override
     public DocumentResponse uploadDocument(MultipartFile document) {
-            String docName = document.getOriginalFilename();
-            Long docSize = document.getSize();
-            LocalDateTime uploaded_at = LocalDateTime.now();
-            String status = "UPLOADED";
-            Document doc = new Document();
-            doc.setFileName(docName);
-            doc.setFileSize(docSize);
-            doc.setStatus(status);
-            doc.setUploadedAt(uploaded_at);
-            documentRepository.save(doc);
-           if(doc.getId() != null){
-               return new DocumentResponse(doc.getId(),docName,docSize,status);
-           }
-            return new DocumentResponse(doc.getId(),docName,docSize,"NOT UPLOADED");
+
+        String docName = document.getOriginalFilename();
+        Long docSize = document.getSize();
+
+        LocalDateTime uploadedAt = LocalDateTime.now();
+        String status = "UPLOADED";
+
+        Document doc = new Document();
+
+        doc.setFileName(docName);
+        doc.setFileSize(docSize);
+        doc.setStatus(status);
+        doc.setUploadedAt(uploadedAt);
+
+        Document savedDoc = documentRepository.save(doc);
+
+        return new DocumentResponse(
+                savedDoc.getId(),
+                savedDoc.getFileName(),
+                savedDoc.getFileSize(),
+                savedDoc.getStatus()
+        );
     }
 }
