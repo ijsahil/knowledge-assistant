@@ -2,6 +2,8 @@ package com.sahil.knowledge_assistant.entity;
 
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.ColumnDefault;
+
 import java.time.LocalDateTime;
 
 @Entity
@@ -24,7 +26,8 @@ public class Document {
     @Column(name = "status", nullable = false, length = 30)
     private String status;
 
-    @Column(name = "storage_file_name", nullable = false)
+    @Column(name = "storage_file_name",nullable = false)
+    @ColumnDefault("''")
     private String storageFileName;
 
     public String getStorageFileName() {

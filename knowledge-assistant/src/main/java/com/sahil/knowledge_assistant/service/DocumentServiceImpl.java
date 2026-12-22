@@ -58,9 +58,24 @@ public class DocumentServiceImpl implements DocumentService {
                     savedDoc.getStatus()
             );
         } catch (Exception e) {
-            File file = new File(fileStorageName);
-            file.deleteOnExit();
+
+            try{
+                if(fileStorageName != null){
+                    fileStorageService.deleteDocument(fileStorageName);
+                }
+            }catch (Exception cleanUpException){
+                e.addSuppressed(cleanUpException);
+            }
             throw new RuntimeException(e);
         }
+    }
+
+    @Override
+    public void downloadDocument(Long id) {
+            Document document = DocumentRepository.findById(id);
+            String fileName = document.getFileName();
+            String storedFileName = document.getStorageFileName();
+            
+
     }
 }

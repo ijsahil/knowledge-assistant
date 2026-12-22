@@ -17,11 +17,9 @@ import java.util.List;
 public class DocumentController {
 
         private final DocumentService documentService;
-        private final FileStorageService fileStorageService;
 
-        public DocumentController(DocumentService documentService1, FileStorageService fileStorageService){
+        public DocumentController(DocumentService documentService1){
             documentService = documentService1;
-            this.fileStorageService = fileStorageService;
         }
 
 
@@ -33,12 +31,25 @@ public class DocumentController {
     @PostMapping("/documents/upload")
     public ResponseEntity<DocumentResponse> uploadDocument(@RequestParam("document") MultipartFile document){
             try {
-                String isFileSaved = fileStorageService.saveDocument(document);
-                    return ResponseEntity.status(HttpStatus.CREATED).body(documentService.uploadDocument(document));
+                com.sahil.knowledge_assistant.dto.DocumentResponse response = documentService.uploadDocument(document);
+                    return ResponseEntity.status(HttpStatus.CREATED).body(response);
             }catch (Exception e){
                 System.out.println("Exception while saving document");
             }
             return null;
     }
+
+    // url ->  /api/v1/documents/{id}/download
+
+    @GetMapping("/documents/{id}/download")
+    public ResponseEntity<PdfResponse> downloadPdfDocument(@PathVariable Long id){
+
+            DocumentService.downloadDocument(id);
+
+            return null;
+    }
+
+
+
 
 }

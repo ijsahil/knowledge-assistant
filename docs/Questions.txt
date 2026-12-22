@@ -136,6 +136,26 @@ Que56:
 
                     
 QUe57: I am currently saving a pdf to disk in spring boot my requirement is if my current db insertion fails i want to delete it how i can do this operation?
+que58: I want to see diff in two commit in git how i can see that?
+Que59: Follow up of previous question i have used that command in terminal i want to exist from it how i can i do it? 
+Que60: If i want to see who called this method in intellijeidea than how i can find out?
+Que61: What is mean by jvm terminates?
+Que62:what is mvnw spring boot run command?
+Que63:Backslah and frontslash?
+Que64:What is this spring.jpa.hibernate.ddl-auto=update?
+Que65:what is @ColumnDefault("''")? 
+Que66:hey what is the difference between https://localhost:8080/api/v1/documents/upload and http://localhost:8080/api/v1/documents/upload ? 
+Que67:What is the difference between select * from documents and SELECT * FROM documents ORDER BY id DESC;
+When i ran first query i did not get any result what after running second one i got records.
+QUe68:I am at the nano editor i want to save the changes and exit it how i can do that?
+Que69:Every time i don't want to execute the script to launch the intellijeidea on my system. Can u tell me how i can set the path variable in my ubuntu system?
+Que70:is this correct command to open config file in vim editor?
+Que71: is this correct command vim  ~/.bashrc?
+Que72:So to launch an script from the terminal we have to add the path of its script file into the  config file which is bashsrc in ubuntu is that correct?
+Que73:How i can see the table structure of a table psql?
+
+
+
 
 
 
