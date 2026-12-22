@@ -6,6 +6,7 @@ import com.sahil.knowledge_assistant.repository.DocumentRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.io.File;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -13,9 +14,12 @@ import java.util.List;
 public class DocumentServiceImpl implements DocumentService {
 
     private final DocumentRepository documentRepository;
+    private final FileStorageService fileStorageService;
 
-        public DocumentServiceImpl(DocumentRepository documentRepository1){
+
+    public DocumentServiceImpl(DocumentRepository documentRepository1, FileStorageService fileStorageService){
             this.documentRepository = documentRepository1;
+            this.fileStorageService = fileStorageService;
         }
 
 
@@ -27,26 +31,36 @@ public class DocumentServiceImpl implements DocumentService {
     @Override
     public DocumentResponse uploadDocument(MultipartFile document) {
 
-        String docName = document.getOriginalFilename();
-        Long docSize = document.getSize();
+        //  saving the original file at the disk.
+        String fileStorageName = null;
+        try {
+            fileStorageName = fileStorageService.saveDocument(document);
 
-        LocalDateTime uploadedAt = LocalDateTime.now();
-        String status = "UPLOADED";
+            String docName = document.getOriginalFilename();
+            Long docSize = document.getSize();
 
-        Document doc = new Document();
+            LocalDateTime uploadedAt = LocalDateTime.now();
+            String status = "UPLOADED";
 
-        doc.setFileName(docName);
-        doc.setFileSize(docSize);
-        doc.setStatus(status);
-        doc.setUploadedAt(uploadedAt);
+            Document doc = new Document();
 
-        Document savedDoc = documentRepository.save(doc);
+            doc.setFileName(docName);
+            doc.setFileSize(docSize);
+            doc.setStatus(status);
+            doc.setUploadedAt(uploadedAt);
+            doc.setStorageFileName(fileStorageName);
+            Document savedDoc = documentRepository.save(doc);
 
-        return new DocumentResponse(
-                savedDoc.getId(),
-                savedDoc.getFileName(),
-                savedDoc.getFileSize(),
-                savedDoc.getStatus()
-        );
+            return new DocumentResponse(
+                    savedDoc.getId(),
+                    savedDoc.getFileName(),
+                    savedDoc.getFileSize(),
+                    savedDoc.getStatus()
+            );
+        } catch (Exception e) {
+            File file = new File(fileStorageName);
+            file.deleteOnExit();
+            throw new RuntimeException(e);
+        }
     }
 }

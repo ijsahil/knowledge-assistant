@@ -135,7 +135,8 @@ Que56:
             Path normalizePath = absolutePath.normalize()        ::  what was this line work         ??
 
                     
-                    
+QUe57: I am currently saving a pdf to disk in spring boot my requirement is if my current db insertion fails i want to delete it how i can do this operation?
+
 
 
 

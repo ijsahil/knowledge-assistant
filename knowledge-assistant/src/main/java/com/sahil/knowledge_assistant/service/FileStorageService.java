@@ -28,9 +28,7 @@ public class FileStorageService {
             /*
             Path uploadPath = Path.get("uploads/")               :: /uploads
             Path absolutePath =  uploadPath.toAbsolutePath()     :: c:/home/usr/../../uploads
-            Path normalizePath = absolutePath.normalize()        ::  what was this line work
-
-
+            Path normalizePath = absolutePath.normalize()        ::  remove the extra directories in between.
              */
 
 
@@ -59,4 +57,23 @@ public class FileStorageService {
             throw new RuntimeException("Could not save document", e);
         }
     }
+
+    public void deleteDocument(String fileName) {
+        try {
+            Path uploadPath = Paths.get(uploadDirectory)
+                    .toAbsolutePath()
+                    .normalize();
+
+            Path filePath = uploadPath.resolve(fileName).normalize();
+
+            if (filePath.startsWith(uploadPath)) {
+                Files.deleteIfExists(filePath);
+            }
+
+        } catch (IOException e) {
+            throw new RuntimeException("Could not delete stored document", e);
+        }
+    }
+
+
 }

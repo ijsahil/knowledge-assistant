@@ -24,6 +24,17 @@ public class Document {
     @Column(name = "status", nullable = false, length = 30)
     private String status;
 
+    @Column(name = "storage_file_name", nullable = false)
+    private String storageFileName;
+
+    public String getStorageFileName() {
+        return storageFileName;
+    }
+
+    public void setStorageFileName(String storageFileName) {
+        this.storageFileName = storageFileName;
+    }
+
     // Getters and Setters
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
