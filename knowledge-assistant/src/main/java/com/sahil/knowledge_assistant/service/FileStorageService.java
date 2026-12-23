@@ -75,5 +75,13 @@ public class FileStorageService {
         }
     }
 
+    public Path getFilePath(String fileName){
+        Path uploadPath = Paths.get(uploadDirectory)
+                .toAbsolutePath()
+                .normalize();
+
+        return uploadPath.resolve(fileName).normalize();
+    }
+
 
 }

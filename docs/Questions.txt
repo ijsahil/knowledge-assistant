@@ -153,10 +153,33 @@ Que70:is this correct command to open config file in vim editor?
 Que71: is this correct command vim  ~/.bashrc?
 Que72:So to launch an script from the terminal we have to add the path of its script file into the  config file which is bashsrc in ubuntu is that correct?
 Que73:How i can see the table structure of a table psql?
+Que74:Look my requirement is my pdf is stored in a file system and i want to download it.
+From where i can start in the mvc application.
+Que75:I have made an architecture
+   // url ->  /api/v1/documents/{id}/download
 
+    @GetMapping("/documents/{id}/download")
+    public ResponseEntity<PdfResponse> downloadPdf(@PathVariable Long id){
+            
+            
+            return null;
+    }
+is that correct?
+Que76: What is path variable?
+Que77:I am using jpa repository in my spring boot project i want to find the entry using id how i can find it?
+Que78:Why this method is asking to make it static
+   @GetMapping("/documents/{id}/download")
+    public ResponseEntity<PdfResponse> downloadPdfDocument(@PathVariable Long id){
 
+            DocumentService.downloadDocument(id);
 
-
+            return null;
+    }
+QUe76: What is Optional<Document> document = documentRepository.findById(id);?
+que77:What is Spring Resource?
+QUe78:What is uri?
+Que79: How to see where the usage of the method in intellijidea editor?
+Que80: Explain this syntax .orElseThrow(() -> new EntityNotFoundException("Document not found"));
 
 
 

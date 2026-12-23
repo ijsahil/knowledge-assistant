@@ -5,6 +5,7 @@ import com.sahil.knowledge_assistant.dto.DocumentResponse;
 import com.sahil.knowledge_assistant.entity.Document;
 import com.sahil.knowledge_assistant.service.DocumentService;
 import com.sahil.knowledge_assistant.service.FileStorageService;
+import org.springframework.core.io.Resource;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -42,11 +43,11 @@ public class DocumentController {
     // url ->  /api/v1/documents/{id}/download
 
     @GetMapping("/documents/{id}/download")
-    public ResponseEntity<PdfResponse> downloadPdfDocument(@PathVariable Long id){
+    public ResponseEntity<Resource> downloadPdfDocument(@PathVariable Long id){
 
-            DocumentService.downloadDocument(id);
+            Resource  resource = documentService.downloadDocument(id);
+            return ResponseEntity.ok(resource);
 
-            return null;
     }
 
 

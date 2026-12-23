@@ -260,3 +260,40 @@ The sequence should be:
 7. Return DocumentResponse.
 
 
+:::::::::::  Document download workflow ::::::::::::::::::
+
+	Client / Postman
+
+	GET /api/v1/documents/6/download
+
+	DocumentController
+
+	Accepts document ID
+
+	DocumentService
+
+Finds document metadata using ID
+
+	DocumentRepository
+
+Retrieves storageFileName and original filename
+
+	FileStorageService
+
+Locates physical file using UUID filename
+
+	PDF returned to client
+	
+	Download successful
+
+
+	4. What should the API return?
+For a successful download, your API should return the actual PDF bytes, not JSON metadata.
+
+
+
+The response should contain headers similar to:
+HTTP/1.1 200 OK
+Content-Type: application/pdf
+Content-Disposition: attachment; filename="act_MHmain.pdf"
+
